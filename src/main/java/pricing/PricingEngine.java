@@ -4,13 +4,15 @@ import java.util.List;
 
 public class PricingEngine {
 
+    private final DiscountService discountService = new DiscountService();
+
     public double calculate(List<Double> prices,
                             List<Integer> quantities,
                             CustomerType customerType,
                             String discountCode) {
 
         double subtotal = calculateSubtotal(prices, quantities);
-        double discount = calculateDiscount(subtotal, customerType, discountCode);
+        double discount = discountService.calculate(subtotal, customerType, discountCode);
         double tax = calculateTax(subtotal);
 
         return subtotal - discount + tax;
@@ -24,22 +26,6 @@ public class PricingEngine {
         }
 
         return subtotal;
-    }
-
-    private double calculateDiscount(double subtotal, CustomerType customerType, String discountCode) {
-        double discount = 0;
-
-        if (customerType == CustomerType.VIP) {
-            discount += subtotal * 0.1;
-        }
-
-        if (discountCode.equals("SAVE10")) {
-            discount += subtotal * 0.1;
-        } else if (discountCode.equals("SAVE20")) {
-            discount += subtotal * 0.2;
-        }
-
-        return discount;
     }
 
     private double calculateTax(double subtotal) {
