@@ -5,6 +5,7 @@ import java.util.List;
 public class PricingEngine {
 
     private final DiscountService discountService = new DiscountService();
+    private final TaxService taxService = new TaxService();
 
     public double calculate(List<Double> prices,
                             List<Integer> quantities,
@@ -13,7 +14,7 @@ public class PricingEngine {
 
         double subtotal = calculateSubtotal(prices, quantities);
         double discount = discountService.calculate(subtotal, customerType, discountCode);
-        double tax = calculateTax(subtotal);
+        double tax = taxService.calculate(subtotal);
 
         return subtotal - discount + tax;
     }
@@ -26,9 +27,5 @@ public class PricingEngine {
         }
 
         return subtotal;
-    }
-
-    private double calculateTax(double subtotal) {
-        return subtotal * 0.18;
     }
 }
