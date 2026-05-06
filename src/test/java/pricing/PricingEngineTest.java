@@ -8,21 +8,22 @@ import static org.junit.jupiter.api.Assertions.*;
 class PricingEngineTest {
 
     @Test
-    void basicTest() {
+    void shouldCalculateTotalWithoutDiscount() {
         PricingEngine engine = new PricingEngine();
 
         double result = engine.calculate(
-                List.of(100.0, 50.0),
-                List.of(1, 2),
+                List.of(100.0),
+                List.of(1),
                 "REGULAR",
                 "NONE"
         );
 
-        assertTrue(result > 0);
+        // subtotal = 100, tax = 18 → total = 118
+        assertEquals(118.0, result, 0.01);
     }
 
     @Test
-    void vipTest() {
+    void shouldApplyVipDiscount() {
         PricingEngine engine = new PricingEngine();
 
         double result = engine.calculate(
@@ -32,6 +33,9 @@ class PricingEngineTest {
                 "NONE"
         );
 
-        assertNotNull(result);
+        // subtotal = 100
+        // VIP discount = 10 → 90
+        // tax = 18 → total = 108
+        assertEquals(108.0, result, 0.01);
     }
 }
