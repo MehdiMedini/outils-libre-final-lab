@@ -6,13 +6,11 @@ public class PricingEngine {
 
     public double calculate(List<Double> prices,
                             List<Integer> quantities,
-                            String customerType,
+                            CustomerType customerType,
                             String discountCode) {
 
         double subtotal = calculateSubtotal(prices, quantities);
-
         double discount = calculateDiscount(subtotal, customerType, discountCode);
-
         double tax = calculateTax(subtotal);
 
         return subtotal - discount + tax;
@@ -28,10 +26,10 @@ public class PricingEngine {
         return subtotal;
     }
 
-    private double calculateDiscount(double subtotal, String customerType, String discountCode) {
+    private double calculateDiscount(double subtotal, CustomerType customerType, String discountCode) {
         double discount = 0;
 
-        if (customerType.equals("VIP")) {
+        if (customerType == CustomerType.VIP) {
             discount += subtotal * 0.1;
         }
 

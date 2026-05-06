@@ -14,7 +14,7 @@ class PricingEngineTest {
         double result = engine.calculate(
                 List.of(100.0),
                 List.of(1),
-                "REGULAR",
+                CustomerType.REGULAR,
                 "NONE"
         );
 
@@ -29,7 +29,7 @@ class PricingEngineTest {
         double result = engine.calculate(
                 List.of(100.0),
                 List.of(1),
-                "VIP",
+                CustomerType.VIP,
                 "NONE"
         );
 
