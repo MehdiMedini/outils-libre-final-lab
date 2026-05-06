@@ -13,7 +13,7 @@ public class PricingEngine {
 
         double discount = calculateDiscount(subtotal, customerType, discountCode);
 
-        double tax = subtotal * 0.18;
+        double tax = calculateTax(subtotal);
 
         return subtotal - discount + tax;
     }
@@ -42,5 +42,9 @@ public class PricingEngine {
         }
 
         return discount;
+    }
+
+    private double calculateTax(double subtotal) {
+        return subtotal * 0.18;
     }
 }
