@@ -11,17 +11,7 @@ public class PricingEngine {
 
         double subtotal = calculateSubtotal(prices, quantities);
 
-        double discount = 0;
-
-        if (customerType.equals("VIP")) {
-            discount += subtotal * 0.1;
-        }
-
-        if (discountCode.equals("SAVE10")) {
-            discount += subtotal * 0.1;
-        } else if (discountCode.equals("SAVE20")) {
-            discount += subtotal * 0.2;
-        }
+        double discount = calculateDiscount(subtotal, customerType, discountCode);
 
         double tax = subtotal * 0.18;
 
@@ -36,5 +26,21 @@ public class PricingEngine {
         }
 
         return subtotal;
+    }
+
+    private double calculateDiscount(double subtotal, String customerType, String discountCode) {
+        double discount = 0;
+
+        if (customerType.equals("VIP")) {
+            discount += subtotal * 0.1;
+        }
+
+        if (discountCode.equals("SAVE10")) {
+            discount += subtotal * 0.1;
+        } else if (discountCode.equals("SAVE20")) {
+            discount += subtotal * 0.2;
+        }
+
+        return discount;
     }
 }
