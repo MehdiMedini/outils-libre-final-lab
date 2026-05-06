@@ -9,11 +9,7 @@ public class PricingEngine {
                             String customerType,
                             String discountCode) {
 
-        double subtotal = 0;
-
-        for (int i = 0; i < prices.size(); i++) {
-            subtotal += prices.get(i) * quantities.get(i);
-        }
+        double subtotal = calculateSubtotal(prices, quantities);
 
         double discount = 0;
 
@@ -30,5 +26,15 @@ public class PricingEngine {
         double tax = subtotal * 0.18;
 
         return subtotal - discount + tax;
+    }
+
+    private double calculateSubtotal(List<Double> prices, List<Integer> quantities) {
+        double subtotal = 0;
+
+        for (int i = 0; i < prices.size(); i++) {
+            subtotal += prices.get(i) * quantities.get(i);
+        }
+
+        return subtotal;
     }
 }
